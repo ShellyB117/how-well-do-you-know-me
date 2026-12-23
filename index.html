@@ -286,7 +286,7 @@ if(d.do==='tiers'){draft.tiers=DEF();return jump(0)}
 if(d.do==='swap'){const q=draft.qs[step-1],used=draft.qs.map(q=>q.p),at=BANK.indexOf(q.p),free=BANK.filter(p=>!used.includes(p));q.p=free.find(p=>BANK.indexOf(p)>at)||free[0];$('p-'+(step-1)).value=q.p;return keep()}
 if(d.do==='close'){flush();open=false;st.hidden=true;quiz=base;preview=false;paint();return reset()}
 if(d.do==='try'){flush();if(!check())return;quiz=clone(draft);preview=true;open=false;st.hidden=true;paint();return reset()}
-if(d.do==='link'){if(check())pack(draft).then(c=>copy(`How well do you know ${draft.name.trim()}? ${HOME}#${c}`,'say','Link copied. Send it to your friends.'));return}
+if(d.do==='link'){if(check())pack(draft).then(c=>{base={...clone(draft),name:draft.name.trim(),ready:true};friend=true;try{history.replaceState(null,'','#'+c)}catch{}return copy(HOME+'#'+c,'say','Link copied. Send it to your friends.')});return}
 });
 st.addEventListener('dragstart',e=>{const c=e.target.closest?.('.chip');if(c){held=c.dataset.c.split('-').map(Number);e.dataTransfer.setData('text/plain',c.textContent)}});
 st.addEventListener('dragover',e=>{const r=e.target.closest('.tier');if(held&&r){e.preventDefault();st.querySelectorAll('.over').forEach(o=>o!==r&&o.classList.remove('over'));r.classList.add('over')}});
